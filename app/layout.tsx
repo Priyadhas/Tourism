@@ -1,11 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 
-import { BackToTop } from "@/components/layout/back-to-top";
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
-import { JsonLd } from "@/components/shared/json-ld";
-import { travelAgencySchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
@@ -73,13 +68,12 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB" className={`${inter.variable} ${playfair.variable}`}>
-      <body>
-        <JsonLd data={travelAgencySchema()} />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <BackToTop />
-      </body>
+      {/*
+        Nothing but the document shell here. The public header and footer live
+        in app/(public)/layout.tsx, and the dashboard chrome in
+        app/admin/(dashboard)/layout.tsx — so neither leaks into the other.
+      */}
+      <body>{children}</body>
     </html>
   );
 }
