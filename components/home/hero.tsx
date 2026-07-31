@@ -50,18 +50,6 @@ export function Hero({ destinations }: { destinations: Destination[] }) {
         <TripSearch destinations={destinations} />
       </div>
 
-      <a
-        href="#journeys"
-        aria-label="Scroll to explore"
-        className="absolute bottom-3.5 left-1/2 hidden -translate-x-1/2 items-center text-white/65 transition-colors hover:text-white lg:flex"
-      >
-        <span
-          aria-hidden="true"
-          className="grid h-8 w-5 place-items-start rounded-full border border-white/45 p-1"
-        >
-          <span className="block size-1 rounded-full bg-white motion-safe:animate-[scroll-hint_2.2s_var(--ease-in-out-soft)_infinite]" />
-        </span>
-      </a>
     </section>
   );
 }

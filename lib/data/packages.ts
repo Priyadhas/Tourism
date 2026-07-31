@@ -194,9 +194,12 @@ export const getAllPackages = cache(async (): Promise<Tour[]> => {
 export const getFeaturedPackages = cache(async (limit = 3): Promise<Tour[]> => {
   const supabase = createPublicClient();
 
+  // DETAIL_COLUMNS, not LIST_COLUMNS: the homepage featured card shows an
+  // itinerary preview, and LIST_COLUMNS omits the itinerary — so that column
+  // rendered its heading over an empty list.
   const { data } = await supabase
     .from("tour_packages")
-    .select(LIST_COLUMNS)
+    .select(DETAIL_COLUMNS)
     .eq("is_featured", true)
     .order("rating", { ascending: false, nullsFirst: false })
     .limit(limit);

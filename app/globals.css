@@ -62,7 +62,6 @@
   /* Animations */
   --animate-slow-zoom: slow-zoom 24s var(--ease-in-out-soft) infinite alternate;
   --animate-shimmer: shimmer 1.6s linear infinite;
-  --animate-scroll-hint: scroll-hint 2.2s var(--ease-in-out-soft) infinite;
 }
 
 @keyframes slow-zoom {
@@ -100,18 +99,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes scroll-hint {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translateY(7px);
-    opacity: 1;
   }
 }
 

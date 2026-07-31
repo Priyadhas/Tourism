@@ -38,7 +38,12 @@ export function SeasonalSection() {
               className="flex h-full"
             >
               <article className="group flex h-full w-full flex-col overflow-hidden rounded-xl bg-white shadow-soft transition-shadow duration-500 hover:shadow-lifted">
-                <div className="relative aspect-16/10 overflow-hidden lg:aspect-auto lg:min-h-0 lg:flex-1">
+                {/*
+                  4/3 rather than 16/10 below lg, and a real floor on desktop.
+                  The section is pinned to 100svh, so `flex-1` gave the image
+                  only what the text left over — which collapsed it to a band.
+                */}
+                <div className="relative aspect-4/3 overflow-hidden lg:aspect-auto lg:min-h-56 lg:flex-1">
                   <Image
                     src={pick.image.src}
                     alt={pick.image.alt}

@@ -376,7 +376,7 @@ export function TripPlanner({
       {/* progress */}
       <ol
         aria-label="Planner steps"
-        className="no-scrollbar -mx-1 mb-5 flex shrink-0 gap-1.5 overflow-x-auto px-1"
+        className="no-scrollbar -mx-1 mb-5 flex shrink-0 gap-1.5 overflow-x-auto px-1 sm:justify-center"
       >
         {STEPS.map((entry, index) => (
           <li key={entry.key} className="shrink-0">
@@ -401,7 +401,7 @@ export function TripPlanner({
         ref={headingRef}
         tabIndex={-1}
         aria-live="polite"
-        className="mb-5 shrink-0 font-display text-2xl leading-tight text-forest outline-none"
+        className="mb-5 shrink-0 text-center font-display text-2xl leading-tight text-forest outline-none"
       >
         {STEPS[stepIndex]!.label}
       </p>

@@ -12,10 +12,15 @@ export function TripPlannerSection({
   return (
     <section className="section-screen bg-ivory-dark/45">
       <div className="container-page flex min-h-0 w-full flex-1 flex-col">
+        {/*
+          Centred: the planner card below is a centred column, so a
+          left-aligned heading left the two visually unrelated.
+        */}
         <SectionHeading
           eyebrow="Interactive trip planner"
           title="Your journey, designed around you"
-          description="Six questions, one suggestion. Change any answer and the recommendation changes with it."
+          description="Five short steps, then a suggestion. Change any answer and the recommendation changes with it."
+          align="center"
           size="compact"
           className="mb-7"
         />

@@ -16,12 +16,18 @@ import { Rating } from "@/components/shared/rating";
 import { Reveal } from "@/components/shared/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import type { Tour } from "@/types";
-import { formatPrice, formatShortDate } from "@/lib/utils";
+import { cn, formatPrice, formatShortDate } from "@/lib/utils";
 
 const benefitIcons = [BedDouble, Plane, Utensils, MapPin, CalendarCheck, Check];
 
 export function FeaturedTour({ tour }: { tour: Tour }) {
   const itineraryPreview = tour.itinerary.slice(0, 4);
+
+  // Benefits are optional on a package; highlights are not. Falling back keeps
+  // the second column populated rather than showing a heading over nothing.
+  const highlights = (
+    tour.benefits.length > 0 ? tour.benefits : tour.highlights
+  ).slice(0, 4);
 
   return (
     <section className="on-dark bg-forest text-white">
@@ -114,46 +120,68 @@ export function FeaturedTour({ tour }: { tour: Tour }) {
               </div>
             </dl>
 
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              <div>
-                <h3 className="eyebrow font-sans text-sand">
-                  Itinerary preview
-                </h3>
-                <ol className="mt-3 space-y-2.5">
-                  {itineraryPreview.map((day) => (
-                    <li key={day.day} className="flex gap-3 text-sm">
-                      <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-white/25 text-[0.6875rem] font-semibold text-sand">
-                        {day.day}
-                      </span>
-                      <span className="text-white/80">{day.title}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+            {/*
+              Each column renders only when it has something in it. A package
+              with no benefits recorded used to leave its heading stranded over
+              empty space, which read as a broken layout rather than as absent
+              data. When only one column has content it takes the full width
+              instead of leaving a visible hole beside it.
+            */}
+            {itineraryPreview.length > 0 || highlights.length > 0 ? (
+              <div
+                className={cn(
+                  "mt-6 grid gap-6",
+                  itineraryPreview.length > 0 && highlights.length > 0
+                    ? "sm:grid-cols-2"
+                    : "sm:grid-cols-1",
+                )}
+              >
+                {itineraryPreview.length > 0 ? (
+                  <div>
+                    <h3 className="eyebrow font-sans text-sand">
+                      Itinerary preview
+                    </h3>
+                    <ol className="mt-3 space-y-2.5">
+                      {itineraryPreview.map((day) => (
+                        <li key={day.day} className="flex gap-3 text-sm">
+                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-white/25 text-[0.6875rem] font-semibold text-sand">
+                            {day.day}
+                          </span>
+                          <span className="text-white/80">{day.title}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ) : null}
 
-              <div>
-                <h3 className="eyebrow font-sans text-sand">
-                  Included benefits
-                </h3>
-                <ul className="mt-3 space-y-2.5">
-                  {tour.benefits.map((benefit, index) => {
-                    const Icon = benefitIcons[index % benefitIcons.length];
-                    return (
-                      <li
-                        key={benefit}
-                        className="flex items-center gap-3 text-sm text-white/80"
-                      >
-                        <Icon
-                          className="size-4 shrink-0 text-sand"
-                          aria-hidden="true"
-                        />
-                        {benefit}
-                      </li>
-                    );
-                  })}
-                </ul>
+                {highlights.length > 0 ? (
+                  <div>
+                    <h3 className="eyebrow font-sans text-sand">
+                      {tour.benefits.length > 0
+                        ? "Included benefits"
+                        : "Trip highlights"}
+                    </h3>
+                    <ul className="mt-3 space-y-2.5">
+                      {highlights.map((item, index) => {
+                        const Icon = benefitIcons[index % benefitIcons.length];
+                        return (
+                          <li
+                            key={item}
+                            className="flex items-start gap-3 text-sm text-white/80"
+                          >
+                            <Icon
+                              className="mt-0.5 size-4 shrink-0 text-sand"
+                              aria-hidden="true"
+                            />
+                            {item}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ) : null}
               </div>
-            </div>
+            ) : null}
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={`/tours/${tour.slug}`} variant="light" size="lg">

@@ -32,11 +32,17 @@ export function BlogCard({
         className,
       )}
     >
+      {/*
+        The `row` variant is a side thumbnail, so it grows horizontally; the
+        stacked variants grow vertically. `fillHeight` cards sit in a 100svh
+        section where `flex-1` alone left the image with only the space the
+        text did not take — hence the floor.
+      */}
       <div
         className={cn(
           "relative overflow-hidden",
-          row ? "w-32 shrink-0 sm:w-44" : feature ? "aspect-16/10" : "aspect-3/2",
-          fillHeight && !row && "lg:aspect-auto lg:min-h-0 lg:flex-1",
+          row ? "w-40 shrink-0 sm:w-56" : feature ? "aspect-4/3" : "aspect-3/2",
+          fillHeight && !row && "lg:aspect-auto lg:min-h-64 lg:flex-1",
         )}
       >
         <Image
