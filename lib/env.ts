@@ -39,10 +39,20 @@ if (!parsedPublic.success) {
     .map((issue) => `  • ${issue.path.join(".")}: ${issue.message}`)
     .join("\n");
 
+  // Thrown at import time, on purpose. Next.js inlines NEXT_PUBLIC_* values
+  // during the build, so a build without them bakes `undefined` into the client
+  // bundle and every page fails at runtime with an opaque error. Failing the
+  // build is the louder, cheaper failure.
   throw new Error(
     `Supabase environment is not configured.\n${detail}\n\n` +
-      `Copy .env.example to .env.local and fill in the values from your ` +
-      `Supabase dashboard (Project Settings → API Keys).`,
+      `Local development:\n` +
+      `  Copy .env.example to .env.local and fill in the values from\n` +
+      `  Supabase → Project Settings → API Keys.\n\n` +
+      `Vercel or another host:\n` +
+      `  Set these in the project's environment variables — .env.local is\n` +
+      `  gitignored, so it never reaches your host. Remember to redeploy:\n` +
+      `  env vars are read at build time, not on the running deployment.\n` +
+      `  NEXT_PUBLIC_SITE_URL must be the deployed URL, not localhost.`,
   );
 }
 
